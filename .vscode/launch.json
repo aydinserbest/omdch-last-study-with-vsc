@@ -1,0 +1,24 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Run testng.xml",
+            "request": "launch",
+            "mainClass": "org.testng.TestNG",
+            "args": "testng.xml",
+            "classPaths": [
+                "${workspaceFolder}/target/test-classes",
+                "${workspaceFolder}/target/classes",
+                "${env:HOME}/.m2/repository/org/testng/testng/7.11.0/testng-7.11.0.jar",
+                "${env:HOME}/.m2/repository/com/beust/jcommander/1.82/jcommander-1.82.jar",
+                "${env:HOME}/.m2/repository/com/google/inject/guice/7.0.0/guice-7.0.0.jar"
+                // TestNG’nin çektiği başka jar’lar varsa onlar da buraya
+            ],
+            "projectName": "selenium-testng-demo"
+        }
+    ]
+}
