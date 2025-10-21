@@ -1,10 +1,8 @@
 package com.example.selenium;
 
+import org.junit.After;
+import org.junit.Before;
 import org.openqa.selenium.WebDriver;
-import org.testng.annotations.AfterMethod;
-import org.testng.annotations.BeforeMethod;
-import org.testng.annotations.Optional;
-import org.testng.annotations.Parameters;
 
 public class BaseTest {
 
@@ -18,16 +16,15 @@ public class BaseTest {
     return this.driver.get();
   }
 
-  @Parameters("browser")
-  @BeforeMethod()
-  public void startDriver(@Optional("chrome") String browser) {
-    browser = System.getProperty("browser" ,browser);
+  @Before
+  public void startDriver() {
+    String browser = System.getProperty("browser", "chrome");
     setDriver(new DriverManager().initializeDriver(browser));
     System.out.println("current thread: " + Thread.currentThread().threadId() + 
     ", " + "DRIVER = " + getDriver());
   }
 
-  @AfterMethod()
+  @After
   public void quitDriver() {
     System.out.println("current thread: " + Thread.currentThread().threadId() + 
     ", " + "DRIVER = " + getDriver());

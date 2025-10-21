@@ -1,14 +1,15 @@
 package com.example.selenium;
 
+import static org.junit.Assert.assertEquals;
+
 import java.time.Duration;
 
+import org.junit.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-import org.testng.Assert;
-import org.testng.annotations.Test;
 
 
 public class GuestCheckoutTest extends BaseTest {
@@ -25,12 +26,12 @@ public class GuestCheckoutTest extends BaseTest {
     By headingLocator = By.cssSelector(".woocommerce-products-header__title.page-title");
     wait.until(ExpectedConditions.textToBe(headingLocator, "Search results: “Blue”"));
     String headingText = driver.findElement(headingLocator).getText();
-    Assert.assertEquals(headingText, "Search results: “Blue”");
+    assertEquals("Search results: “Blue”", headingText);
     driver.findElement(By.cssSelector("a.add_to_cart_button[data-product_id='1215']")).click();
     wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("a[title='View cart']")));
     driver.findElement(By.cssSelector("a[title='View cart']")).click();
-    Assert.assertEquals(
-        driver.findElement(By.cssSelector("td.product-name")).getText(), "Blue Shoes");
+    assertEquals("Blue Shoes",
+        driver.findElement(By.cssSelector("td.product-name")).getText());
     driver.findElement(By.cssSelector("a.checkout-button")).click();
     driver.findElement(By.id("place_order"));
     driver.findElement(By.id("billing_first_name")).sendKeys("John");
@@ -49,7 +50,7 @@ public class GuestCheckoutTest extends BaseTest {
     placeOrderButton.click();
     WebElement successNotice = wait.until(
         ExpectedConditions.visibilityOfElementLocated(By.cssSelector(".woocommerce-notice--success")));
-    Assert.assertEquals(successNotice.getText(), "Thank you. Your order has been received.");
+    assertEquals("Thank you. Your order has been received.", successNotice.getText());
   }
   @Test
   public void loginAndCheckout() throws InterruptedException {
@@ -62,12 +63,12 @@ public class GuestCheckoutTest extends BaseTest {
     By headingLocator = By.cssSelector(".woocommerce-products-header__title.page-title");
     wait.until(ExpectedConditions.textToBe(headingLocator, "Search results: “Blue”"));
     String headingText = driver.findElement(headingLocator).getText();
-    Assert.assertEquals(headingText, "Search results: “Blue”");
+    assertEquals("Search results: “Blue”", headingText);
     driver.findElement(By.cssSelector("a.add_to_cart_button[data-product_id='1215']")).click();
     wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("a[title='View cart']")));
     driver.findElement(By.cssSelector("a[title='View cart']")).click();
-    Assert.assertEquals(
-        driver.findElement(By.cssSelector("td.product-name")).getText(), "Blue Shoes");
+    assertEquals("Blue Shoes",
+        driver.findElement(By.cssSelector("td.product-name")).getText());
     driver.findElement(By.cssSelector("a.checkout-button")).click();
     driver.findElement(By.className("showlogin")).click();
     driver.findElement(By.id("username")).sendKeys("johnuser");
@@ -120,7 +121,7 @@ public class GuestCheckoutTest extends BaseTest {
     //üstteki stalnesOf tek başına yeterli değil,
     //elementi tekrar locate etmek gerekiyor
     WebElement placeOrderButton = wait.until(
-    ExpectedConditions.elementToBeClickable(By.id("place_order")));
+        ExpectedConditions.elementToBeClickable(By.id("place_order")));
     placeOrderButton.click();
     */
     
@@ -136,6 +137,6 @@ public class GuestCheckoutTest extends BaseTest {
 
     WebElement successNotice = wait.until(
         ExpectedConditions.visibilityOfElementLocated(By.cssSelector(".woocommerce-notice--success")));
-    Assert.assertEquals(successNotice.getText(), "Thank you. Your order has been received.");
+    assertEquals("Thank you. Your order has been received.", successNotice.getText());
   }
 }
