@@ -11,7 +11,7 @@ public class HomePage extends BasePage{
     public HomePage(WebDriver driver) {
         super(driver);
     }
-    public HomePage load() {
+    public HomePage loadPage() {
         load("/");
         return this;
     }

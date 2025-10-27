@@ -20,6 +20,11 @@ public class StorePage extends BasePage{
     public StorePage(WebDriver driver) {
         super(driver); // BasePage sets up driver + wait.
     }
+
+    public StorePage loadPage() {
+        load("/store");
+        return this;
+    }
         // Fluent action: fill the search field with the provided term and submit the form at runtime.
     public StorePage searchFor(String term) {
     // Wait for the search box to be usable before typing.

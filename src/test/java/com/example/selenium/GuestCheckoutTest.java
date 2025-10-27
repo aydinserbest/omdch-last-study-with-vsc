@@ -18,7 +18,7 @@ public class GuestCheckoutTest extends BaseTest {
   public void guestCheckoutBlueShoes() {
     // Use a single variable for the dynamic search term so the flow remains data-driven.
     String term = "Blue";
-    StorePage storePage = new HomePage(getDriver()).load()
+    StorePage storePage = new HomePage(getDriver()).loadPage()
         .navigateToStoreUsingMenu()
         .searchFor(term)
         .waitForResultsHeading(term)
@@ -53,7 +53,7 @@ public class GuestCheckoutTest extends BaseTest {
   public void loginAndCheckout() throws InterruptedException {
      // Use a single variable for the dynamic search term so the flow remains data-driven.
     String term = "Blue";
-    StorePage storePage = new HomePage(getDriver()).load()
+    StorePage storePage = new HomePage(getDriver()).loadPage()
         .navigateToStoreUsingMenu()
         .searchFor(term)
         .waitForResultsHeading(term)
