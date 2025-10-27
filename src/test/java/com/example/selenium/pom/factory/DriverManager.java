@@ -1,4 +1,4 @@
-package com.example.selenium;
+package com.example.selenium.pom.factory;
 
 import java.time.Duration;
 

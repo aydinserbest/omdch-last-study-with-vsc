@@ -1,10 +1,12 @@
-package com.example.selenium;
+package com.example.selenium.pom.base;
 
 import org.openqa.selenium.WebDriver;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
+
+import com.example.selenium.pom.factory.DriverManager;
 
 public class BaseTest {
 
@@ -35,3 +37,10 @@ public class BaseTest {
   }
   
 }
+/*
+ 
+driver alanı ThreadLocal<WebDriver> tipinde (BaseTest.java:11). ThreadLocal, her thread’e özel değer saklayan bir konteyner; bu yüzden içindeki gerçek WebDriver örneğine ulaşmak için get() çağırman gerekir.
+
+return this.driver; deseydik, geri dönen şey ThreadLocal<WebDriver> olurdu, yani test koduna konteyneri vermiş olurduk; driver.findElement(...) gibi çağrılar yapılamazdı.
+return this.driver.get(); ise o anda çalışan thread’in sakladığı gerçek WebDriver nesnesini döndürür, test kodu normal şekilde driver API’sini kullanmaya devam eder.
+ */
