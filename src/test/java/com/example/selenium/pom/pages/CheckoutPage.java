@@ -1,10 +1,14 @@
 package com.example.selenium.pom.pages;
 
 
+import java.time.Duration;
+import java.util.List;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import com.example.selenium.pom.base.BasePage;
 
@@ -23,7 +27,8 @@ public class CheckoutPage extends BasePage {
     private final By passwordField = By.id("password");
     private final By loginButton = By.cssSelector(".woocommerce-button");
     // Overlay DOM’da belirdiğinde yakalayıp login sonrası kaybolmasını beklemek için.
-private final By loginOverlay = By.cssSelector(".blockUI.blockOverlay");
+    private static final By overlay = By.cssSelector(".blockUI.blockOverlay");
+
 
 
 
@@ -64,31 +69,34 @@ private final By loginOverlay = By.cssSelector(".blockUI.blockOverlay");
     public String getNotice() {
         return driver.findElement(successNotice).getText();
     }
-    // CheckoutPage.java (proposal)
 // place_order butonunun Ajax ile yenilenmesini bekleyip tıklayan metot.
-
     // Spinner kalktıktan sonra aynı butonu yeniden bulup tıklıyoruz; staleness gerekmiyor.
 public OrderConfirmationPage placeOrder() {
-    wait.until(ExpectedConditions.invisibilityOfElementLocated(loginOverlay)); // WooCommerce overlay’i kapansın
-    WebElement placeOrder = wait.until(
-            ExpectedConditions.refreshed(
-                    ExpectedConditions.elementToBeClickable(placeOrderButton)
-            )
-    ); // existing #place_order yeniden enable olduğunda click
-    placeOrder.click();
+    List<WebElement> overlays = driver.findElements(By.cssSelector(".blockUI.blockOverlay"));
+    System.out.println("OVERLAY SIZE: " + overlays.size());
+
+    if(!overlays.isEmpty()){
+        new WebDriverWait(driver, Duration.ofSeconds(15)).
+        until(ExpectedConditions.invisibilityOfAllElements(overlays));
+        System.out.println("OVERLAYs ARE INVISIBLE");
+    }
+    driver.findElement(placeOrderButton).click();
     return new OrderConfirmationPage(driver);
 }
 /*
-alternate:
-// Wait for WooCommerce AJAX overlay to disappear before clicking Place Order
- *  wait.until(ExpectedConditions.invisibilityOfElementLocated(
-        By.cssSelector(".blockUI.blockOverlay")));
+alternatif-i
+ * private static final By overlay = By.cssSelector(".blockUI.blockOverlay");
 
-    WebElement placeOrderButton = wait.until(
-        ExpectedConditions.refreshed(
-            ExpectedConditions.elementToBeClickable(By.id("place_order"))));
-    placeOrderButton.click();
+public OrderConfirmationPage placeOrder() {
+    // Overlay varsa kaybolana kadar bekle (yoksa şart hemen true döner).
+    wait.until(ExpectedConditions.invisibilityOfElementLocated(overlay));
 
+    // Butonu overlay sonrasında yeniden locate edip kliklenebilir olmasını bekle.
+    WebElement placeOrder = wait.until(ExpectedConditions.elementToBeClickable(placeOrderButton));
+    placeOrder.click();
+
+    return new OrderConfirmationPage(driver);
+}
 
  */
 
@@ -114,7 +122,7 @@ alternate:
     driver.findElement(loginButton).click();
 
     // WooCommerce login boyunca overlay basıyor; kalkana kadar bekle.
-    wait.until(ExpectedConditions.invisibilityOfElementLocated(loginOverlay));
+    wait.until(ExpectedConditions.invisibilityOfElementLocated(overlay));
 
     // Overlay kaybolduktan sonra billing alanlarının tekrar kullanılabilir olmasını bekle.
     wait.until(ExpectedConditions.elementToBeClickable(firstNameField));
